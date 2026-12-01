@@ -8,7 +8,6 @@
 		"IMixinGuiContainer",
 		"IMixinSlot",
 		"MixinContainer",
-		"MixinEntityRenderer",
 		"MixinGuiMerchant",
 		"MixinGuiScreen",
 		"MixinInventoryEffectRenderer"

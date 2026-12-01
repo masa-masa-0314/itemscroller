@@ -4,6 +4,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import net.minecraft.client.Minecraft;
+import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
@@ -11,6 +12,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 
 import malilib.registry.Registry;
+import fi.dy.masa.itemscroller.event.RenderEventHandler;
 import fi.dy.masa.itemscroller.input.KeybindCallbacks;
 
 @Mod(
@@ -40,5 +42,11 @@ public class ItemScroller
         {
             KeybindCallbacks.INSTANCE.onTick(Minecraft.getMinecraft());
         }
+    }
+
+    @SubscribeEvent
+    public void onDrawScreenPost(GuiScreenEvent.DrawScreenEvent.Post event)
+    {
+        RenderEventHandler.instance().onDrawScreenPost();
     }
 }
