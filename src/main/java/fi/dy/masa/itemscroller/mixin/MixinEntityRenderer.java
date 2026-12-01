@@ -14,8 +14,8 @@ import fi.dy.masa.itemscroller.event.RenderEventHandler;
 public abstract class MixinEntityRenderer
 {
     @Inject(method = "updateCameraAndRender(FJ)V", allow = 1,
-            at = @At(value = "INVOKE", shift = Shift.AFTER,
-                     target = "Lnet/minecraft/client/gui/GuiScreen;drawScreen(IIF)V"))
+            at = @At(value = "INVOKE", shift = Shift.AFTER, remap = false,
+                     target = "Lnet/minecraftforge/client/ForgeHooksClient;drawScreen(Lnet/minecraft/client/gui/GuiScreen;IIF)V"))
     private void itemscroller_onDrawScreenPost(float partialTicks, long nanoTime, CallbackInfo ci)
     {
         RenderEventHandler.instance().onDrawScreenPost();
